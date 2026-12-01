@@ -28,7 +28,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.NOT_FOUND, "Item Not Found", ex.getMessage());
     }
 
-    // 404 Not Found — Personagem ou inimigo inexistente
+    // 404 Not Found — Character (adventurer or enemy) not found
     @ExceptionHandler(CharacterNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleCharacterNotFound(CharacterNotFoundException ex) {
         return buildResponse(HttpStatus.NOT_FOUND, "Character Not Found", ex.getMessage());

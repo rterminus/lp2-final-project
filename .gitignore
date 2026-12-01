@@ -17,3 +17,5 @@ buildNumber.properties
 .vscode/
 desktop.ini
 .factorypath
+.postman/
+postman/

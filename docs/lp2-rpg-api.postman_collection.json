@@ -116,7 +116,149 @@
       }
     },
     {
-      "name": "7. Usar poção de cura",
+      "name": "7. Criar Warrior (Conan) - HTTP 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/adventurer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "adventurer"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Conan\",\n  \"coins\": 0,\n  \"characterClass\": \"WARRIOR\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8. Atacar com Warrior (dano 15)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/combat/attack",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "combat",
+            "attack"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Criar Mage (Merlin) - HTTP 200",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/adventurer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "adventurer"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Merlin\",\n  \"coins\": 0,\n  \"characterClass\": \"MAGE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "10. Atacar com Mage (dano 25)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/combat/attack",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "combat",
+            "attack"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11. Criar classe invalida (HTTP 400 esperado)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/adventurer",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "adventurer"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Drako\",\n  \"coins\": 0,\n  \"characterClass\": \"DRAGON\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12. Selecionar Arthur de volta",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/adventurer/select/Arthur",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "adventurer",
+            "select",
+            "Arthur"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13. Usar poção de cura",
       "request": {
         "method": "POST",
         "header": [],
@@ -134,7 +276,7 @@
       }
     },
     {
-      "name": "8. Consultar inventário",
+      "name": "14. Consultar inventário",
       "request": {
         "method": "GET",
         "header": [],
@@ -150,7 +292,7 @@
       }
     },
     {
-      "name": "9. Adicionar Elixir de raridade RARE",
+      "name": "15. Adicionar Elixir de raridade RARE",
       "request": {
         "method": "POST",
         "header": [
@@ -187,7 +329,7 @@
       }
     },
     {
-      "name": "10. Filtrar inventário por raridade RARE",
+      "name": "16. Filtrar inventário por raridade RARE",
       "request": {
         "method": "GET",
         "header": [],
@@ -210,7 +352,7 @@
       }
     },
     {
-      "name": "11. Escolher esquerda em uma folha (HTTP 400 esperado)",
+      "name": "17. Escolher esquerda em uma folha (HTTP 400 esperado)",
       "request": {
         "method": "POST",
         "header": [],

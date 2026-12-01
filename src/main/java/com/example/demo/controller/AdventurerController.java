@@ -11,13 +11,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.model.entities.Adventurer;
+import com.example.demo.model.entities.Mage;
+import com.example.demo.model.entities.Warrior;
 import com.example.demo.service.AdventurerService;
 
 @RestController
 @RequestMapping("/adventurer")
 public class AdventurerController {
 
-    public record CreateAdventurerRequest(String name, int coins) {}
+    public record CreateAdventurerRequest(String name, int coins, String characterClass) {}
 
     private final AdventurerService adventurerService;
 
@@ -47,8 +49,23 @@ public class AdventurerController {
 
     @PostMapping
     public ResponseEntity<Adventurer> createAdventurer(@RequestBody CreateAdventurerRequest request) {
-        Adventurer adventurer = new Adventurer(request.name(), request.coins());
+        Adventurer adventurer = buildAdventurer(request);
         return ResponseEntity.ok(adventurerService.registerAdventurer(adventurer));
+    }
+
+    private Adventurer buildAdventurer(CreateAdventurerRequest request) {
+        String characterClass = request.characterClass() == null
+                ? "ADVENTURER"
+                : request.characterClass().trim().toUpperCase();
+
+        return switch (characterClass) {
+            case "ADVENTURER" -> new Adventurer(request.name(), request.coins());
+            case "WARRIOR" -> new Warrior(request.name(), request.coins());
+            case "MAGE" -> new Mage(request.name(), request.coins());
+            default -> throw new IllegalArgumentException(
+                    "Invalid characterClass '" + request.characterClass()
+                            + "'. Use ADVENTURER, WARRIOR or MAGE.");
+        };
     }
 
     @PostMapping("/select/{name}")
