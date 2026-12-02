@@ -95,10 +95,3 @@ binária e a criação de personagens pela API.
 Os erros saem em JSON (`timestamp`, `status`, `error`, `message`) pelo
 `GlobalExceptionHandler`: 404 para item ou personagem inexistente e 400 para
 escolha inválida na árvore, estado inválido ou argumento inválido.
-
-## Collection do Postman
-
-O arquivo `docs/lp2-rpg-api.postman_collection.json` tem o roteiro da
-demonstração. Para usar: suba a API, abra o Postman, clique em **Import**,
-selecione o arquivo e execute as requisições em ordem (a variável `baseUrl`
-já aponta para `http://localhost:8080`). Reinicie a API antes de repetir o roteiro.
